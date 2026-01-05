@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心灵守护 - 心理健康训练平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a89cc;
+            --secondary: #4a69bd;
+            --accent: #1e3799;
+            --light: #f7f9fc;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --shadow: rgba(0,0,0,0.1);
+            --radius: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 24px;
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text h1 {
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .main-content {
+            padding: 15px;
+            min-height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        
+        .module-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .module-container.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .module-header {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .module-header h2 {
+            font-size: 20px;
+            color: var(--dark);
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px var(--shadow);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid var(--primary);
+            text-align: center;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(106, 137, 204, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px var(--shadow);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px var(--shadow);
+        }
+        
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            color: var(--primary);
+        }
+        
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #eaeaea;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(106, 137, 204, 0.1);
+        }
+        
+        .sleep-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .sleep-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 10px 0;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .sleep-history {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .history-table th, .history-table td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .history-table th {
+            background: var(--light);
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .efficiency-high {
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .efficiency-medium {
+            color: var(--warning);
+            font-weight: 600;
+        }
+        
+        .efficiency-low {
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .tool-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(106, 137, 204, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .tool-content {
+            line-height: 1.6;
+        }
+        
+        .tool-content p {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .tool-steps {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .tool-steps li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .audio-player {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .audio-info {
+            flex: 1;
+        }
+        
+        .audio-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .audio-progress {
+            height: 6px;
+            background: #ddd;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .audio-progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 30%;
+        }
+        
+        .assessment-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .assessment-question {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .options-container {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .option-btn {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            flex: 1;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .option-btn:hover {
+            background: var(--light);
+        }
+        
+        .option-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px var(--shadow);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chat-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 12px;
+            border-radius: 18px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        
+        .message-bot {
+            background: var(--light);
+            border-bottom-left-radius: 5px;
+            align-self: flex-start;
+        }
+        
+        .message-user {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+            align-self: flex-end;
+        }
+        
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            font-size: 14px;
+        }
+        
+        .chat-input button {
+            padding: 12px 15px;
+            border-radius: 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-card-large {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .dashboard-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(106, 137, 204, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .dashboard-info h3 {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .dashboard-info .value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .dashboard-info .change {
+            font-size: 12px;
+            color: var(--success);
+            margin-top: 3px;
+        }
+        
+        .recent-activity {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .activity-list {
+            margin-top: 15px;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: rgba(106, 137, 204, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 14px;
+        }
+        
+        .activity-info {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+        
+        .activity-time {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .completion-badge {
+            background: var(--success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: var(--radius);
+            padding: 20px;
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .welcome-section h2 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .welcome-section p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .card-with-badge {
+            position: relative;
+        }
+        
+        .avatar-upload {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #999;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+        }
+        
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-upload-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .profile-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .content-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .content-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .content-title {
+            font-size: 20px;
+            color: var(--dark);
+        }
+        
+        .content-body {
+            line-height: 1.6;
+        }
+        
+        .content-body p {
+            margin-bottom: 15px;
+        }
+        
+        .content-image {
+            width: 100%;
+            border-radius: var(--radius);
+            margin: 15px 0;
+        }
+        
+        .exercise-steps {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        
+        .exercise-steps li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .training-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .training-progress {
+            margin: 20px 0;
+        }
+        
+        .training-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .day-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .day-card:hover {
+            background: rgba(106, 137, 204, 0.1);
+        }
+        
+        .day-card.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .day-card.completed {
+            background: var(--success);
+            color: white;
+        }
+        
+        .day-number {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .day-title {
+            font-size: 12px;
+        }
+        
+        .video-container {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 200px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .video-list {
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .video-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-item:hover {
+            background: var(--light);
+        }
+        
+        .video-item.active {
+            background: rgba(106, 137, 204, 0.1);
+        }
+        
+        .video-thumbnail {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 20px;
+        }
+        
+        .video-info {
+            flex: 1;
+        }
+        
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .video-duration {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* 上传按钮样式 */
+        .upload-video-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .upload-video-btn:hover {
+            background: var(--secondary);
+        }
+        
+        .upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .upload-text {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        @media (max-width: 480px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sleep-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .training-days {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .app-container {
+                max-width: 500px;
+                margin: 20px auto;
+                min-height: calc(100vh - 40px);
+                border-radius: var(--radius);
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            }
+            
+            .video-player {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🧠</div>
+                <div class="logo-text">
+                    <h1>心灵守护</h1>
+                    <p>您的专属心理健康平台</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" data-module="profile">👤</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <!-- 仪表盘模块 -->
+            <div id="dashboard" class="module-container active">
+                <div class="welcome-section">
+                    <h2 id="welcome-title">欢迎回来，张明！</h2>
+                    <p>今天您感觉怎么样？</p>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="dashboard-card-large">
+                        <div class="dashboard-icon">😴</div>
+                        <div class="dashboard-info">
+                            <h3>睡眠质量</h3>
+                            <div class="value">6.8小时</div>
+                            <div class="change">+0.5小时</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card-large">
+                        <div class="dashboard-icon">😊</div>
+                        <div class="dashboard-info">
+                            <h3>情绪指数</h3>
+                            <div class="value">78/100</div>
+                            <div class="change">+5分</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-header">
+                    <h2>功能模块</h2>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- 用户画像卡片已移除，功能移至头像点击 -->
+                    
+                    <div class="dashboard-card" data-module="emotion">
+                        <div class="card-icon">😊</div>
+                        <h3>情绪识别</h3>
+                        <p>实时情绪检测与分析</p>
+                    </div>
+                    
+                    <div class="dashboard-card" data-module="learning">
+                        <div class="card-icon">📚</div>
+                        <h3>学习力训练</h3>
+                        <p>提升专注力与学习效率</p>
+                    </div>
+                    
+                    <div class="dashboard-card" data-module="sleep">
+                        <div class="card-icon">😴</div>
+                        <h3>睡眠管家</h3>
+                        <p>改善睡眠质量与作息</p>
+                    </div>
+                    
+                    <div class="dashboard-card" data-module="stress">
+                        <div class="card-icon">🧘</div>
+                        <h3>减压营</h3>
+                        <p>释放压力与放松身心</p>
+                    </div>
+                    
+                    <div class="dashboard-card" data-module="selfcare">
+                        <div class="card-icon">💖</div>
+                        <h3>自我关怀</h3>
+                        <p>培养自我关爱习惯</p>
+                    </div>
+                    
+                    <div class="dashboard-card" data-module="happiness">
+                        <div class="card-icon">🏡</div>
+                        <h3>幸福生活馆</h3>
+                        <p>家庭关系与生活平衡</p>
+                    </div>
+                    
+                    <div class="dashboard-card" data-module="training">
+                        <div class="card-icon">🏆</div>
+                        <h3>28天训练营</h3>
+                        <p>深度心理健康训练</p>
+                    </div>
+                    
+                    <div class="dashboard-card" data-module="assessment">
+                        <div class="card-icon">📝</div>
+                        <h3>心理评估</h3>
+                        <p>专业心理健康测评</p>
+                    </div>
+                    
+                    <div class="dashboard-card card-with-badge" data-module="chat">
+                        <div class="card-icon">🤖</div>
+                        <h3>AI陪伴</h3>
+                        <p>24小时心理支持</p>
+                        <div class="notification-badge">3</div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity" style="margin-top: 20px;">
+                    <div class="module-header">
+                        <h3>最近活动</h3>
+                        <button class="btn-outline" id="clearActivities" style="width: auto; padding: 8px 12px; margin: 0;">清除记录</button>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <!-- 活动将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 28天深度训练营模块 -->
+            <div id="training" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>28天深度训练营</h2>
+                </div>
+                
+                <div class="training-container">
+                    <h3>当前进度</h3>
+                    <div class="training-progress">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 35%"></div>
+                        </div>
+                        <p style="text-align: center; margin-top: 10px;">第10天 / 共28天</p>
+                    </div>
+                    
+                    <h3>今日训练内容</h3>
+                    <div class="video-container">
+                        <div class="video-player" id="videoPlayer">
+                            <div class="upload-container">
+                                <div class="upload-icon">📹</div>
+                                <div class="upload-text">点击下方视频开始播放<br>或上传本地视频</div>
+                                <button class="upload-video-btn" id="uploadVideoBtn">
+                                    <i class="fas fa-upload"></i> 上传本地视频
+                                </button>
+                                <input type="file" id="videoUploadInput" accept="video/*" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-list">
+                        <h4>训练视频</h4>
+                        <div id="videoListContainer">
+                            <!-- 视频列表将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="completeTraining" style="margin-top: 20px;">完成今日训练</button>
+                </div>
+                
+                <div class="training-container">
+                    <h3>训练日历</h3>
+                    <div class="training-days">
+                        <!-- 训练天数将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 用户画像模块 -->
+            <div id="profile" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>用户画像</h2>
+                </div>
+                
+                <div class="profile-form">
+                    <div class="avatar-upload">
+                        <div class="avatar-preview" id="avatarPreview">
+                            <span>👤</span>
+                        </div>
+                        <label class="avatar-upload-btn">
+                            上传头像
+                            <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" id="userName" placeholder="请输入您的姓名" value="张明">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>年龄</label>
+                        <input type="number" id="userAge" placeholder="请输入您的年龄" value="25">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>性别</label>
+                        <select id="userGender">
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>兴趣爱好</label>
+                        <div class="interests-container" style="margin-top: 10px;">
+                            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="interests" value="reading" checked> 阅读
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="interests" value="music"> 音乐
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="interests" value="sports"> 运动
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="interests" value="travel"> 旅行
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="interests" value="art"> 艺术
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox" name="interests" value="games"> 游戏
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="saveProfile">保存信息</button>
+                </div>
+            </div>
+            
+            <!-- 睡眠管家模块 -->
+            <div id="sleep" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>睡眠管家</h2>
+                </div>
+                
+                <div class="sleep-form">
+                    <h3>记录今日睡眠</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>上床时间</label>
+                            <input type="time" id="bedTime" value="23:30">
+                        </div>
+                        <div class="form-group">
+                            <label>起床时间</label>
+                            <input type="time" id="wakeTime" value="07:00">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="saveSleep">保存记录</button>
+                </div>
+                
+                <div class="sleep-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">平均睡眠时长</div>
+                        <div class="stat-value">6.8h</div>
+                        <div class="stat-label">较上周 +0.5h</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">睡眠效率</div>
+                        <div class="stat-value">83%</div>
+                        <div class="stat-label">良好</div>
+                    </div>
+                </div>
+                
+                <div class="sleep-history">
+                    <h3>最近睡眠记录</h3>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>睡眠时长</th>
+                                <th>效率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>11月15日</td>
+                                <td>6.75小时</td>
+                                <td class="efficiency-high">83%</td>
+                            </tr>
+                            <tr>
+                                <td>11月14日</td>
+                                <td>6.5小时</td>
+                                <td class="efficiency-medium">81%</td>
+                            </tr>
+                            <tr>
+                                <td>11月13日</td>
+                                <td>6小时</td>
+                                <td class="efficiency-low">78%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="tool-container">
+                    <h3>睡眠改善建议</h3>
+                    <p>根据您的睡眠数据，我们建议：</p>
+                    <ul class="tool-steps">
+                        <li>尝试在23:45前上床，逐步调整作息</li>
+                        <li>睡前1小时避免使用电子设备</li>
+                        <li>睡前可尝试身体扫描放松练习</li>
+                        <li>保持卧室环境安静、黑暗和凉爽</li>
+                    </ul>
+                    
+                    <button class="btn btn-outline" id="sleepPlan">查看睡眠改善计划</button>
+                </div>
+            </div>
+            
+            <!-- 学习力训练模块 -->
+            <div id="learning" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>学习力训练</h2>
+                </div>
+                
+                <div class="module-grid">
+                    <div class="card" data-content="reading">
+                        <h3><i class="fas fa-book"></i> 学习科普文</h3>
+                        <p>了解高效学习方法和大脑工作原理，提升学习效率。</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 70%"></div>
+                        </div>
+                        <p>已阅读 7/10 篇文章</p>
+                        <button class="btn btn-outline">开始阅读</button>
+                    </div>
+                    
+                    <div class="card" data-content="flow">
+                        <h3><i class="fas fa-cloud-rain"></i> 心流启动程式</h3>
+                        <p>使用白噪音创建「学习场域」，帮助快速进入心流状态。</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 40%"></div>
+                        </div>
+                        <p>已使用 4/10 次</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    
+                    <div class="card" data-content="procrastination">
+                        <h3><i class="fas fa-clock"></i> 拖延自救冥想</h3>
+                        <p>通过冥想练习克服拖延习惯，提升行动力。</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%"></div>
+                        </div>
+                        <p>已完成 6/8 次练习</p>
+                        <button class="btn btn-outline">开始冥想</button>
+                    </div>
+                    
+                    <div class="card" data-content="focus">
+                        <h3><i class="fas fa-bullseye"></i> 找回专注力</h3>
+                        <p>专注力训练游戏和练习，提高学习时的注意力集中度。</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%"></div>
+                        </div>
+                        <p>已完成 5/10 次训练</p>
+                        <button class="btn btn-outline">开始训练</button>
+                    </div>
+                    
+                    <div class="card" data-content="exam">
+                        <h3><i class="fas fa-stress"></i> 考前解压</h3>
+                        <p>专门针对考试压力的放松技巧和心态调整方法。</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 30%"></div>
+                        </div>
+                        <p>已学习 3/5 种技巧</p>
+                        <button class="btn btn-outline">学习技巧</button>
+                    </div>
+                </div>
+                
+                <!-- 学习力训练内容区域 -->
+                <div id="learning-content" class="content-container" style="display: none;">
+                    <div class="content-header">
+                        <div class="tool-icon" id="content-icon">📖</div>
+                        <h3 class="content-title" id="content-title">学习科普文</h3>
+                    </div>
+                    <div class="content-body" id="content-body">
+                        <!-- 内容将通过JavaScript动态加载 -->
+                    </div>
+                    <button class="btn btn-primary" id="content-back">返回训练列表</button>
+                </div>
+            </div>
+            
+            <!-- 减压营模块 -->
+            <div id="stress" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>减压营</h2>
+                </div>
+                
+                <div class="module-grid">
+                    <div class="card" data-stress="knowledge">
+                        <h3><i class="fas fa-book"></i> 压力科普文</h3>
+                        <p>了解压力的生理和心理机制，学习科学应对方法。</p>
+                        <button class="btn btn-outline">开始阅读</button>
+                    </div>
+                    
+                    <div class="card" data-stress="technique">
+                        <h3><i class="fas fa-lungs"></i> 生理减压技术</h3>
+                        <p>通过呼吸和身体放松技巧，快速降低生理压力反应。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    
+                    <div class="card" data-stress="grounding">
+                        <h3><i class="fas fa-globe-americas"></i> 着陆练习</h3>
+                        <p>5-4-3-2-1感官练习，帮助你在压力时刻回到当下。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    
+                    <div class="card" data-stress="meditation">
+                        <h3><i class="fas fa-mountain"></i> 扎根大地冥想</h3>
+                        <p>通过冥想连接大地能量，增强安全感和稳定感。</p>
+                        <button class="btn btn-outline">开始冥想</button>
+                    </div>
+                    
+                    <div class="card" data-stress="release">
+                        <h3><i class="fas fa-tint"></i> 情绪释放</h3>
+                        <p>安全表达和释放积压情绪的健康方法。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                </div>
+                
+                <!-- 减压营内容区域 -->
+                <div id="stress-content" class="content-container" style="display: none;">
+                    <div class="content-header">
+                        <div class="tool-icon" id="stress-icon">🧘</div>
+                        <h3 class="content-title" id="stress-title">减压练习</h3>
+                    </div>
+                    <div class="content-body" id="stress-body">
+                        <!-- 内容将通过JavaScript动态加载 -->
+                    </div>
+                    <button class="btn btn-primary" id="stress-back">返回练习列表</button>
+                </div>
+            </div>
+            
+            <!-- 自我关怀模块 -->
+            <div id="selfcare" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>自我关怀</h2>
+                </div>
+                
+                <div class="module-grid">
+                    <div class="card" data-selfcare="knowledge">
+                        <h3><i class="fas fa-book"></i> 自我关怀科普文</h3>
+                        <p>了解自我关怀的核心概念与科学基础。</p>
+                        <button class="btn btn-outline">开始阅读</button>
+                    </div>
+                    <div class="card" data-selfcare="safeplace">
+                        <h3><i class="fas fa-umbrella-beach"></i> 安全之地</h3>
+                        <p>在内心构建一个安全舒适的避风港。</p>
+                        <button class="btn btn-outline">开始构建</button>
+                    </div>
+                    <div class="card" data-selfcare="breathing">
+                        <h3><i class="fas fa-wind"></i> 滋养的呼吸练习</h3>
+                        <p>通过呼吸练习滋养身心，培养内在平静。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    <div class="card" data-selfcare="touch">
+                        <h3><i class="fas fa-hands"></i> 安抚的触碰</h3>
+                        <p>学习自我安抚的触摸技巧，提供即时安慰。</p>
+                        <button class="btn btn-outline">开始学习</button>
+                    </div>
+                    <div class="card" data-selfcare="criticism">
+                        <h3><i class="fas fa-heart"></i> 批判转化的自我关怀冥想</h3>
+                        <p>将自我批判转化为自我关怀的冥想练习。</p>
+                        <button class="btn btn-outline">开始冥想</button>
+                    </div>
+                    <div class="card" data-selfcare="affirmation">
+                        <h3><i class="fas fa-star"></i> 自我肯定与欣赏</h3>
+                        <p>培养自我肯定与欣赏的能力，增强自尊。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    <div class="card" data-selfcare="difficult">
+                        <h3><i class="fas fa-cloud"></i> 困难时刻的自我关怀</h3>
+                        <p>在挑战和困难时刻给予自己关怀与支持。</p>
+                        <button class="btn btn-outline">开始学习</button>
+                    </div>
+                    <div class="card" data-selfcare="innerchild">
+                        <h3><i class="fas fa-child"></i> 疗愈内在小孩</h3>
+                        <p>连接并疗愈内在小孩，修复童年创伤。</p>
+                        <button class="btn btn-outline">开始疗愈</button>
+                    </div>
+                    <div class="card" data-selfcare="generation">
+                        <h3><i class="fas fa-users"></i> 代际关怀传递</h3>
+                        <p>打破代际创伤循环，传递健康关怀模式。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    <div class="card" data-selfcare="kindness">
+                        <h3><i class="fas fa-circle"></i> 慈心圈</h3>
+                        <p>扩展慈心冥想，将关怀传递给所有生命。</p>
+                        <button class="btn btn-outline">开始冥想</button>
+                    </div>
+                </div>
+                
+                <!-- 自我关怀内容区域 -->
+                <div id="selfcare-content" class="content-container" style="display: none;">
+                    <div class="content-header">
+                        <div class="tool-icon" id="selfcare-icon">💖</div>
+                        <h3 class="content-title" id="selfcare-title">自我关怀练习</h3>
+                    </div>
+                    <div class="content-body" id="selfcare-body">
+                        <!-- 内容将通过JavaScript动态加载 -->
+                    </div>
+                    <button class="btn btn-primary" id="selfcare-back">返回练习列表</button>
+                </div>
+            </div>
+            
+            <!-- 幸福生活馆模块 -->
+            <div id="happiness" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>幸福生活馆</h2>
+                </div>
+                
+                <div class="module-grid">
+                    <div class="card" data-happiness="father">
+                        <h3><i class="fas fa-male"></i> 连结父亲</h3>
+                        <p>通过冥想和反思，修复与父亲的连接，获得内在力量。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    
+                    <div class="card" data-happiness="mother">
+                        <h3><i class="fas fa-female"></i> 连结母亲</h3>
+                        <p>通过冥想和感恩，加强与母亲的情感连接，获得安全感。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                    
+                    <div class="card" data-happiness="wealth">
+                        <h3><i class="fas fa-coins"></i> 财富冥想</h3>
+                        <p>通过冥想调整与金钱的关系，吸引丰盛与富足。</p>
+                        <button class="btn btn-outline">开始冥想</button>
+                    </div>
+                    
+                    <div class="card" data-happiness="career">
+                        <h3><i class="fas fa-briefcase"></i> 事业冥想</h3>
+                        <p>通过冥想清晰职业方向，提升工作满足感与成就感。</p>
+                        <button class="btn btn-outline">开始冥想</button>
+                    </div>
+                    
+                    <div class="card" data-happiness="family">
+                        <h3><i class="fas fa-users"></i> 家族的力量</h3>
+                        <p>连接家族能量，感受血脉传承的支持与力量。</p>
+                        <button class="btn btn-outline">开始练习</button>
+                    </div>
+                </div>
+                
+                <!-- 幸福生活馆内容区域 -->
+                <div id="happiness-content" class="content-container" style="display: none;">
+                    <div class="content-header">
+                        <div class="tool-icon" id="happiness-icon">🏡</div>
+                        <h3 class="content-title" id="happiness-title">幸福生活馆练习</h3>
+                    </div>
+                    <div class="content-body" id="happiness-body">
+                        <!-- 内容将通过JavaScript动态加载 -->
+                    </div>
+                    <button class="btn btn-primary" id="happiness-back">返回练习列表</button>
+                </div>
+            </div>
+            
+            <!-- 心理评估模块 -->
+            <div id="assessment" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>心理评估</h2>
+                </div>
+                
+                <div class="assessment-container">
+                    <h3>压力感知量表 (PSS)</h3>
+                    <p>请根据您最近一个月的情况，选择最符合的选项。</p>
+                    
+                    <div class="assessment-question">
+                        <div class="question-text">1. 您是否因为发生意外事情而感到心烦意乱？</div>
+                        <div class="options-container">
+                            <div class="option-btn">从不</div>
+                            <div class="option-btn">偶尔</div>
+                            <div class="option-btn selected">有时</div>
+                            <div class="option-btn">经常</div>
+                            <div class="option-btn">总是</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-question">
+                        <div class="question-text">2. 您是否感到无法控制生活中重要的事情？</div>
+                        <div class="options-container">
+                            <div class="option-btn">从不</div>
+                            <div class="option-btn">偶尔</div>
+                            <div class="option-btn">有时</div>
+                            <div class="option-btn selected">经常</div>
+                            <div class="option-btn">总是</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-question">
+                        <div class="question-text">3. 您是否感到紧张和压力？</div>
+                        <div class="options-container">
+                            <div class="option-btn">从不</div>
+                            <div class="option-btn">偶尔</div>
+                            <div class="option-btn selected">有时</div>
+                            <div class="option-btn">经常</div>
+                            <div class="option-btn">总是</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-question">
+                        <div class="question-text">4. 您是否成功地处理了烦人的事情？</div>
+                        <div class="options-container">
+                            <div class="option-btn">从不</div>
+                            <div class="option-btn">偶尔</div>
+                            <div class="option-btn selected">有时</div>
+                            <div class="option-btn">经常</div>
+                            <div class="option-btn">总是</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-question">
+                        <div class="question-text">5. 您是否感到能够有效地处理生活中发生的重要变化？</div>
+                        <div class="options-container">
+                            <div class="option-btn">从不</div>
+                            <div class="option-btn">偶尔</div>
+                            <div class="option-btn">有时</div>
+                            <div class="option-btn selected">经常</div>
+                            <div class="option-btn">总是</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="submitAssessment">提交评估</button>
+                </div>
+            </div>
+            
+            <!-- AI陪伴模块 -->
+            <div id="chat" class="module-container">
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>AI心理陪伴</h2>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-avatar">AI</div>
+                        <div>
+                            <h3>心灵助手</h3>
+                            <p>基于正念的心理陪伴</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages">
+                        <div class="message message-bot">
+                            您好！我是您的AI心理陪伴助手。我基于正念和心理疗法知识，可以为您提供情绪支持、回答心理相关问题，并推荐适合您的练习。今天有什么我可以帮助您的吗？
+                        </div>
+                        
+                        <div class="message message-user">
+                            我最近睡眠不太好，经常半夜醒来。
+                        </div>
+                        
+                        <div class="message message-bot">
+                            听到您最近睡眠不太好，这确实会影响白天的精神状态。半夜醒来是常见的睡眠问题，可能与压力、作息不规律或睡前习惯有关。
+                            <br><br>
+                            我建议您可以尝试：
+                            <br>
+                            1. 睡前1小时避免使用电子设备
+                            <br>
+                            2. 建立固定的睡前放松仪式
+                            <br>
+                            3. 如果醒来后难以入睡，可以起床做些放松活动，等有睡意再回到床上
+                            <br><br>
+                            您想了解我们睡眠管家模块中的具体练习吗？
+                        </div>
+                        
+                        <div class="message message-user">
+                            好的，我想了解睡眠冥想练习。
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="输入您的问题或感受...">
+                        <button id="sendMessage">发送</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 情绪识别模块 -->
+            <div id="emotion" class="module-container">   
+                <div class="module-header">
+                    <button class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+                    <h2>情绪识别</h2>
+                </div>
+                <div class="tool-container">
+                    <div class="tool-header">
+                        <div class="tool-icon">😊</div>
+                        <div>
+                            <h3>实时情绪检测</h3>
+                            <p>通过摄像头分析您的表情和语音</p>
+                        </div>
+                    </div>
+                    <p>情绪识别模块将使用您的摄像头和麦克风实时分析您的表情和语音，识别当前情绪状态，并提供个性化的反馈和建议。</p>
+                    <button class="btn btn-primary" id="startCamera">开启摄像头</button>
+                    <button class="btn btn-outline" id="startVoice">使用语音分析</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模块切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const dashboardCards = document.querySelectorAll('.dashboard-card');
+            const modules = document.querySelectorAll('.module-container');
+            const backButtons = document.querySelectorAll('.back-btn');
+            const userAvatar = document.querySelector('.user-avatar');
+            
+            // 点击功能卡片切换到对应模块
+            dashboardCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const moduleId = this.getAttribute('data-module');
+                    
+                    // 隐藏所有模块
+                    modules.forEach(m => m.classList.remove('active'));
+                    
+                    // 显示对应的模块
+                    document.getElementById(moduleId).classList.add('active');
+                });
+            });
+            
+            // 用户头像点击切换到用户画像模块
+            userAvatar.addEventListener('click', function() {
+                // 隐藏所有模块
+                modules.forEach(m => m.classList.remove('active'));
+                
+                // 显示用户画像模块
+                document.getElementById('profile').classList.add('active');
+            });
+            
+            // 返回按钮功能
+            backButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 隐藏所有模块
+                    modules.forEach(m => m.classList.remove('active'));
+                    
+                    // 显示仪表盘
+                    document.getElementById('dashboard').classList.add('active');
+                });
+            });
+            
+            // 选项按钮选择功能
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除同一问题中其他选项的selected类
+                    const parentContainer = this.closest('.options-container');
+                    parentContainer.querySelectorAll('.option-btn').forEach(b => {
+                        b.classList.remove('selected');
+                    });
+                    
+                    // 添加selected类到当前选项
+                    this.classList.add('selected');
+                });
+            });
+            
+            // 用户画像功能
+            const avatarInput = document.getElementById('avatarInput');
+            const avatarPreview = document.getElementById('avatarPreview');
+            const saveProfileBtn = document.getElementById('saveProfile');
+            
+            // 头像上传预览
+            avatarInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        avatarPreview.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        avatarPreview.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // 保存用户信息
+            saveProfileBtn.addEventListener('click', function() {
+                const userName = document.getElementById('userName').value;
+                const userAge = document.getElementById('userAge').value;
+                const userGender = document.getElementById('userGender').value;
+                
+                // 获取选中的兴趣爱好
+                const interestCheckboxes = document.querySelectorAll('input[name="interests"]:checked');
+                const interests = Array.from(interestCheckboxes).map(cb => cb.value);
+                
+                // 更新主界面欢迎信息
+                document.getElementById('welcome-title').textContent = `欢迎回来，${userName}！`;
+                
+                // 在实际应用中，这里会将数据保存到后端
+                // 这里只是简单显示成功消息
+                alert('用户信息保存成功！');
+                
+                // 添加活动记录
+                addActivity('用户画像', '更新了个人信息');
+                
+                // 返回主界面
+                modules.forEach(m => m.classList.remove('active'));
+                document.getElementById('dashboard').classList.add('active');
+            });
+            
+            // 睡眠记录功能
+            const saveSleepBtn = document.getElementById('saveSleep');
+            const sleepPlanBtn = document.getElementById('sleepPlan');
+            
+            saveSleepBtn.addEventListener('click', function() {
+                const bedTime = document.getElementById('bedTime').value;
+                const wakeTime = document.getElementById('wakeTime').value;
+                
+                if (!bedTime || !wakeTime) {
+                    alert('请填写完整的睡眠时间');
+                    return;
+                }
+                
+                alert(`睡眠记录已保存！\n上床时间: ${bedTime}\n起床时间: ${wakeTime}`);
+                
+                // 添加活动记录
+                addActivity('睡眠管家', '记录了睡眠时间');
+            });
+            
+            sleepPlanBtn.addEventListener('click', function() {
+                alert('已为您生成个性化睡眠改善计划！');
+                
+                // 添加活动记录
+                addActivity('睡眠管家', '查看了睡眠改善计划');
+            });
+            
+            // 学习力训练功能
+            const learningCards = document.querySelectorAll('#learning .card');
+            const learningContent = document.getElementById('learning-content');
+            const contentBackBtn = document.getElementById('content-back');
+            const contentTitle = document.getElementById('content-title');
+            const contentBody = document.getElementById('content-body');
+            const contentIcon = document.getElementById('content-icon');
+            
+            // 学习力训练内容数据
+            const learningContents = {
+                reading: {
+                    title: "学习科普文",
+                    icon: "📖",
+                    content: `
+                        <h4>高效学习方法</h4>
+                        <p>科学研究表明，分散学习比集中学习更有效。将学习时间分散在多个较短的时段，而不是一次长时间学习。</p>
+                        <p>尝试使用主动回忆的方法：读完一段内容后，合上书本，尝试回忆刚刚读过的内容。这种方法比被动重复阅读更有效。</p>
+                        <p>睡眠对记忆巩固至关重要。学习新知识后，保证充足的睡眠可以帮助大脑巩固记忆。</p>
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="学习" class="content-image">
+                    `
+                },
+                flow: {
+                    title: "心流启动程式",
+                    icon: "🌧️",
+                    content: `
+                        <h4>进入心流状态的步骤</h4>
+                        <p>心流是一种完全沉浸在某项活动中的状态，在这种状态下，你会感到高度专注、充满能量并且完全投入。</p>
+                        <ol class="exercise-steps">
+                            <li>选择一个具有适当挑战性的任务 - 不要太简单也不要太难</li>
+                            <li>消除所有可能的干扰 - 关闭手机通知，找一个安静的环境</li>
+                            <li>设定明确的目标 - 知道自己要完成什么</li>
+                            <li>使用白噪音或背景音乐 - 雨声、咖啡厅背景音等可以帮助进入状态</li>
+                            <li>从简单的任务开始 - 逐步进入状态</li>
+                            <li>定期休息 - 使用番茄工作法，每25分钟休息5分钟</li>
+                        </ol>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">雨声白噪音</div>
+                                <div>持续时间: 45分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                procrastination: {
+                    title: "拖延自救冥想",
+                    icon: "⏰",
+                    content: `
+                        <h4>克服拖延的冥想练习</h4>
+                        <p>拖延往往源于对任务的恐惧、焦虑或完美主义。这个冥想练习可以帮助你识别这些情绪，并采取行动。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个舒适的姿势坐下，闭上眼睛</li>
+                            <li>深呼吸5次，感受空气进入和离开你的身体</li>
+                            <li>想象你正在拖延的任务，注意身体有什么感觉</li>
+                            <li>承认这些感觉，但不评判它们</li>
+                            <li>将大任务分解成小步骤，只关注第一步</li>
+                            <li>承诺只做5分钟，通常开始后就会继续下去</li>
+                            <li>完成后奖励自己，建立正反馈</li>
+                        </ol>
+                        <p>记住：完成比完美更重要。开始行动，即使不完美，也比什么都不做要好。</p>
+                    `
+                },
+                focus: {
+                    title: "找回专注力",
+                    icon: "🎯",
+                    content: `
+                        <h4>专注力训练</h4>
+                        <p>在数字时代，我们的注意力被不断分散。这些练习可以帮助你重新训练大脑，提高专注力。</p>
+                        <ol class="exercise-steps">
+                            <li><strong>呼吸计数法：</strong> 静坐，吸气时数1，呼气时数2，一直数到10，然后重新开始</li>
+                            <li><strong>单一任务：</strong> 一次只做一件事，关闭所有不必要的应用程序和通知</li>
+                            <li><strong>番茄工作法：</strong> 设置25分钟专注时间，然后休息5分钟</li>
+                            <li><strong>环境优化：</strong> 创建一个专门的工作/学习空间，减少视觉和听觉干扰</li>
+                            <li><strong>数字排毒：</strong> 每天安排一段时间完全远离电子设备</li>
+                        </ol>
+                        <p>坚持这些练习，你的专注力会逐渐提高。</p>
+                    `
+                },
+                exam: {
+                    title: "考前解压",
+                    icon: "📝",
+                    content: `
+                        <h4>应对考试压力的技巧</h4>
+                        <p>考试压力是正常的，但过度压力会影响表现。这些技巧可以帮助你在考试前和考试期间保持冷静。</p>
+                        <ol class="exercise-steps">
+                            <li><strong>准备充分：</strong> 制定复习计划，提前准备，避免最后一刻的紧张</li>
+                            <li><strong>积极自我对话：</strong> 用"我能做到"替换"我做不到"的想法</li>
+                            <li><strong>深呼吸：</strong> 在考试前和考试中，进行几次深呼吸来平静神经系统</li>
+                            <li><strong>可视化：</strong> 想象自己成功应对考试的情景</li>
+                            <li><strong>保持视角：</strong> 记住考试只是评估知识的一种方式，不是对你价值的评判</li>
+                            <li><strong>考试当天：</strong> 吃健康的早餐，提前到达考场，避免最后一刻的匆忙</li>
+                        </ol>
+                        <p>记住：适度的压力可以提高表现，但过度压力会阻碍它。找到适合你的平衡点。</p>
+                    `
+                }
+            };
+            
+            // 学习力训练卡片点击事件
+            learningCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('btn')) {
+                        const contentKey = this.getAttribute('data-content');
+                        const contentData = learningContents[contentKey];
+                        
+                        if (contentData) {
+                            // 更新内容区域
+                            contentTitle.textContent = contentData.title;
+                            contentIcon.textContent = contentData.icon;
+                            contentBody.innerHTML = contentData.content;
+                            
+                            // 显示内容区域，隐藏卡片区域
+                            document.querySelector('#learning .module-grid').style.display = 'none';
+                            learningContent.style.display = 'block';
+                            
+                            // 添加活动记录
+                            addActivity('学习力训练', `开始了${contentData.title}`);
+                        }
+                    }
+                });
+            });
+            
+            // 学习力训练内容返回按钮
+            contentBackBtn.addEventListener('click', function() {
+                learningContent.style.display = 'none';
+                document.querySelector('#learning .module-grid').style.display = 'grid';
+            });
+            
+            // 减压营功能
+            const stressCards = document.querySelectorAll('#stress .card');
+            const stressContent = document.getElementById('stress-content');
+            const stressBackBtn = document.getElementById('stress-back');
+            const stressTitle = document.getElementById('stress-title');
+            const stressBody = document.getElementById('stress-body');
+            const stressIcon = document.getElementById('stress-icon');
+            
+            // 减压营内容数据
+            const stressContents = {
+                knowledge: {
+                    title: "压力科普文",
+                    icon: "📖",
+                    content: `
+                        <h4>了解压力</h4>
+                        <p>压力是身体对任何需求或威胁的自然反应。当你感到危险时——无论是真实的还是想象的——身体的防御系统会启动一个快速、自动的过程，称为"战斗或逃跑"反应或压力反应。</p>
+                        <p>压力反应是身体保护你的方式。当正常工作时，它帮助你保持专注、精力充沛和警觉。在紧急情况下，压力可以拯救你的生命——给你额外的力量来防御自己，或者激发你猛踩刹车以避免车祸。</p>
+                        <p>但超过一定点，压力停止有帮助，并开始造成重大损害，对你的健康、情绪、生产力、人际关系和生活质量造成损害。</p>
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb1.2.1&auto=format&fit=crop&w=500&q=60" alt="冥想" class="content-image">
+                    `
+                },
+                technique: {
+                    title: "生理减压技术",
+                    icon: "🧘",
+                    content: `
+                        <h4>快速减压技巧</h4>
+                        <p>当你感到压力时，你的身体会进入高度警觉状态。这些技巧可以帮助你快速平静下来。</p>
+                        <ol class="exercise-steps">
+                            <li><strong>深呼吸：</strong> 慢慢地通过鼻子吸气，数到4。屏住呼吸，数到7。然后通过嘴巴呼气，数到8。重复几次。</li>
+                            <li><strong>渐进式肌肉放松：</strong> 从脚趾开始，紧张肌肉组5秒钟，然后完全放松。向上移动身体，一次一个肌肉组。</li>
+                            <li><strong>冷水刺激：</strong> 将脸浸入冷水中，或在前额和太阳穴上放一个冷敷布。这可以激活"潜水反射"，减慢新陈代谢。</li>
+                            <li><strong>运动：</strong> 即使是短暂的体育活动也可以释放内啡肽，改善情绪。</li>
+                            <li><strong>按摩：</strong> 按摩太阳穴或颈部可以帮助释放紧张。</li>
+                        </ol>
+                        <p>尝试这些技巧，找到对你最有效的方法。</p>
+                    `
+                },
+                grounding: {
+                    title: "着陆练习",
+                    icon: "🌍",
+                    content: `
+                        <h4>5-4-3-2-1着陆练习</h4>
+                        <p>当你感到焦虑、恐慌或被情绪淹没时，这个练习可以帮助你回到当下，重新连接你的感官。</p>
+                        <ol class="exercise-steps">
+                            <li><strong>5个你能看到的东西：</strong> 慢慢环顾四周，注意到五个你能看到的物体。例如："我看到一盏灯，我看到一本书，我看到一盆植物..."</li>
+                            <li><strong>4个你能触摸到的东西：</strong> 注意到四个你能触摸到的东西。感受它们的质地和温度。例如："我感觉到桌子的光滑表面，我感觉到衣服的柔软..."</li>
+                            <li><strong>3个你能听到的声音：</strong> 仔细聆听，注意到三个你能听到的声音。例如："我听到空调的声音，我听到键盘的敲击声..."</li>
+                            <li><strong>2个你能闻到的气味：</strong> 注意到两个你能闻到的气味。如果没有明显的气味，可以想象你喜欢的气味。例如："我闻到咖啡的香气，我闻到书本的纸张味..."</li>
+                            <li><strong>1个你能尝到的味道：</strong> 注意到一个你能尝到的味道。你可以喝口水或想象你喜欢的味道。例如："我尝到口中的薄荷味..."</li>
+                        </ol>
+                        <p>完成这个练习后，花点时间感受你的身体和呼吸，注意到你是否感觉更加平静和扎根。</p>
+                    `
+                },
+                meditation: {
+                    title: "扎根大地冥想",
+                    icon: "🌳",
+                    content: `
+                        <h4>扎根大地冥想指南</h4>
+                        <p>这个冥想练习可以帮助你感觉更加稳定、安全和连接。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个舒适的姿势坐下，脚平放在地板上，手放在大腿上</li>
+                            <li>闭上眼睛，做几次深呼吸</li>
+                            <li>想象从你的脊椎底部延伸出一条根，穿过地板，深入地球</li>
+                            <li>感受这条根牢牢地锚定在地球中心</li>
+                            <li>想象地球的能量通过这条根向上流动，进入你的身体</li>
+                            <li>感受这种能量填充你的脚、腿、躯干、手臂和头部</li>
+                            <li>感受稳定、安全和连接的感觉</li>
+                            <li>在这种感觉中停留几分钟，只是呼吸和存在</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种感觉带入你的一天</li>
+                        </ol>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">扎根大地冥想引导</div>
+                                <div>持续时间: 10分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                release: {
+                    title: "情绪释放",
+                    icon: "💧",
+                    content: `
+                        <h4>健康情绪释放方法</h4>
+                        <p>压抑情绪会导致身体和心理问题。这些健康的方法可以帮助你安全地表达和释放情绪。</p>
+                        <ol class="exercise-steps">
+                            <li><strong>写作：</strong> 写下你的感受，不需要编辑或评判。写完后，你可以选择保留或销毁它。</li>
+                            <li><strong>身体运动：</strong> 跑步、跳舞或打枕头可以帮助释放被压抑的能量。</li>
+                            <li><strong>创造性表达：</strong> 绘画、雕塑或音乐可以让你表达难以用言语描述的情感。</li>
+                            <li><strong>声音释放：</strong> 在私密空间大喊或唱歌可以释放紧张。</li>
+                            <li><strong>哭泣：</strong> 允许自己哭泣。眼泪含有压力激素，哭泣实际上可以帮助身体排出这些化学物质。</li>
+                            <li><strong>与信任的人交谈：</strong> 分享你的感受可以减轻情绪负担。</li>
+                        </ol>
+                        <p>记住：所有情绪都是有效的。允许自己感受它们，而不是评判或压抑它们。</p>
+                    `
+                }
+            };
+            
+            // 减压营卡片点击事件
+            stressCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('btn')) {
+                        const contentKey = this.getAttribute('data-stress');
+                        const contentData = stressContents[contentKey];
+                        
+                        if (contentData) {
+                            // 更新内容区域
+                            stressTitle.textContent = contentData.title;
+                            stressIcon.textContent = contentData.icon;
+                            stressBody.innerHTML = contentData.content;
+                            
+                            // 显示内容区域，隐藏卡片区域
+                            document.querySelector('#stress .module-grid').style.display = 'none';
+                            stressContent.style.display = 'block';
+                            
+                            // 添加活动记录
+                            addActivity('减压营', `开始了${contentData.title}`);
+                        }
+                    }
+                });
+            });
+            
+            // 减压营内容返回按钮
+            stressBackBtn.addEventListener('click', function() {
+                stressContent.style.display = 'none';
+                document.querySelector('#stress .module-grid').style.display = 'grid';
+            });
+            
+            // 自我关怀功能
+            const selfcareCards = document.querySelectorAll('#selfcare .card');
+            const selfcareContent = document.getElementById('selfcare-content');
+            const selfcareBackBtn = document.getElementById('selfcare-back');
+            const selfcareTitle = document.getElementById('selfcare-title');
+            const selfcareBody = document.getElementById('selfcare-body');
+            const selfcareIcon = document.getElementById('selfcare-icon');
+            
+            // 自我关怀内容数据
+            const selfcareContents = {
+                knowledge: {
+                    title: "自我关怀科普文",
+                    icon: "📖",
+                    content: `
+                        <h4>自我关怀的科学基础</h4>
+                        <p>自我关怀是指以善意和理解对待自己的能力，尤其是在面对困难、失败或痛苦时。它包括三个核心要素：</p>
+                        <ol class="exercise-steps">
+                            <li><strong>善待自己：</strong> 用温暖和理解对待自己，而不是严厉的自我批评</li>
+                            <li><strong>共同人性：</strong> 认识到痛苦和失败是人类共同经历的一部分，而不是孤立的事件</li>
+                            <li><strong>正念：</strong> 以平衡的方式观察自己的负面情绪，既不压抑也不夸大它们</li>
+                        </ol>
+                        <p>研究表明，自我关怀与更高的幸福感、生活满意度和心理弹性相关，同时与焦虑、抑郁和压力呈负相关。</p>
+                        <p>练习自我关怀并不意味着自我放纵或自怜。它意味着承认自己的痛苦，并以善意和关怀回应。</p>
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb1.2.1&auto=format&fit=crop&w=500&q=60" alt="自我关怀" class="content-image">
+                    `
+                },
+                safeplace: {
+                    title: "安全之地",
+                    icon: "🏝️",
+                    content: `
+                        <h4>构建内心安全之地</h4>
+                        <p>安全之地是一种想象技术，可以帮助你在感到压力、焦虑或不知所措时找到内心的平静和安全感。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静的地方，舒适地坐下或躺下</li>
+                            <li>闭上眼睛，做几次深呼吸</li>
+                            <li>想象一个让你感到完全安全、平静和舒适的地方</li>
+                            <li>这个地点可以是真实的或想象的 - 海滩、森林、童年家园，或任何你觉得安全的地方</li>
+                            <li>注意这个地方的细节：你看到了什么？听到了什么？闻到了什么？感觉到了什么？</li>
+                            <li>感受在这个地方的安全感和舒适感</li>
+                            <li>知道无论何时你需要，你都可以回到这个安全之地</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种安全感带入当下</li>
+                        </ol>
+                        <p>经常练习这个技术，你的大脑会学会更快地进入这种平静和安全的状态。</p>
+                    `
+                },
+                breathing: {
+                    title: "滋养的呼吸练习",
+                    icon: "🌬️",
+                    content: `
+                        <h4>滋养呼吸练习</h4>
+                        <p>这种呼吸练习可以帮助你连接自己的身体，提供滋养和关怀的感觉。</p>
+                        <ol class="exercise-steps">
+                            <li>舒适地坐下或躺下，将一只手放在胸前，另一只手放在腹部</li>
+                            <li>闭上眼睛，做几次自然的呼吸</li>
+                            <li>开始想象你吸入的空气充满了滋养和关怀的能量</li>
+                            <li>当你吸气时，想象这种滋养的能量充满你的身体</li>
+                            <li>当你呼气时，想象释放任何紧张、压力或不适</li>
+                            <li>继续呼吸，每次吸气都带来更多的滋养和关怀</li>
+                            <li>每次呼气都释放更多不需要的东西</li>
+                            <li>继续5-10分钟，或者直到你感到更加平静和滋养</li>
+                        </ol>
+                        <p>你可以在任何时候使用这种呼吸练习，特别是在感到压力或需要自我关怀的时候。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">滋养呼吸引导</div>
+                                <div>持续时间: 8分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                touch: {
+                    title: "安抚的触碰",
+                    icon: "🤗",
+                    content: `
+                        <h4>自我安抚的触摸技巧</h4>
+                        <p>触摸是人类的基本需求，可以激活我们的安抚系统。这些自我触摸技巧可以帮助你在感到痛苦时提供安慰。</p>
+                        <ol class="exercise-steps">
+                            <li><strong>拥抱自己：</strong> 交叉双臂，轻轻拥抱自己。你可以轻轻拍打自己的肩膀或上臂</li>
+                            <li><strong>手放在心上：</strong> 将一只手放在心脏区域，感受手的温暖和心跳。深呼吸几次</li>
+                            <li><strong>面部按摩：</strong> 用指尖轻轻按摩太阳穴、前额和下巴。注意任何紧张的部位</li>
+                            <li><strong>手部按摩：</strong> 用拇指按摩另一只手的手掌，从中心向外移动</li>
+                            <li><strong>脚部按摩：</strong> 如果可能，按摩脚底或简单地用手包裹脚部，提供温暖和安慰</li>
+                            <li><strong>自我拥抱冥想：</strong> 拥抱自己，同时想象把爱和关怀送给自己</li>
+                        </ol>
+                        <p>这些触摸技巧可以激活副交感神经系统，帮助身体从压力状态中恢复。</p>
+                        <p>记住：自我触摸是一种强大而有效的自我关怀方式，特别是在你感到孤独或痛苦时。</p>
+                    `
+                },
+                criticism: {
+                    title: "批判转化的自我关怀冥想",
+                    icon: "💖",
+                    content: `
+                        <h4>转化自我批判为自我关怀</h4>
+                        <p>这个冥想练习帮助你识别自我批判的声音，并将其转化为自我关怀和理解。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>注意你对自己说的批判性话语</li>
+                            <li>承认这些批判，但不认同它们</li>
+                            <li>想象将这些批判转化为关怀和理解的话语</li>
+                            <li>感受这种转变带来的轻松和接纳</li>
+                            <li>继续呼吸，让关怀的感觉充满你的身体</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种关怀带入你的一天</li>
+                        </ol>
+                        <p>这个练习可以帮助你减少自我批判，增加自我接纳和理解。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">批判转化的自我关怀冥想引导</div>
+                                <div>持续时间: 12分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                affirmation: {
+                    title: "自我肯定与欣赏",
+                    icon: "⭐",
+                    content: `
+                        <h4>培养自我肯定与欣赏</h4>
+                        <p>这个练习帮助你培养对自己的肯定和欣赏，增强自尊和自信。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>回想你最近的一个成就或优点，无论大小</li>
+                            <li>感受对这个成就的欣赏和自豪</li>
+                            <li>对自己说一些肯定的话语，如"我做得很好"或"我值得被欣赏"</li>
+                            <li>感受这些话语带来的温暖和自信</li>
+                            <li>继续回想其他的成就和优点，重复这个过程</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种自信和欣赏带入你的一天</li>
+                        </ol>
+                        <p>这个练习可以帮助你建立更健康的自我形象，增强自尊和自信。</p>
+                    `
+                },
+                difficult: {
+                    title: "困难时刻的自我关怀",
+                    icon: "☁️",
+                    content: `
+                        <h4>在困难时刻给予自己关怀</h4>
+                        <p>这个练习帮助你在挑战和困难时刻给予自己关怀和支持。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>回想一个你正在经历的困难或挑战</li>
+                            <li>感受这个困难带来的情绪和身体感觉</li>
+                            <li>对自己说一些关怀的话语，如"这个时刻真的很困难，我理解你的感受"</li>
+                            <li>想象给予自己一个温暖的拥抱或安抚的触碰</li>
+                            <li>感受这种关怀带来的安慰和支持</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种支持带入你的困难时刻</li>
+                        </ol>
+                        <p>这个练习可以帮助你在困难时刻保持自我关怀，减少自我批判和孤立感。</p>
+                    `
+                },
+                innerchild: {
+                    title: "疗愈内在小孩",
+                    icon: "👶",
+                    content: `
+                        <h4>连接并疗愈内在小孩</h4>
+                        <p>这个练习帮助你连接并疗愈内在小孩，修复童年创伤。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>想象你内在小孩的形象</li>
+                            <li>感受你对他/她的情绪，无论是爱、悲伤还是其他</li>
+                            <li>对他/她说一些关怀的话语，如"我看到你了，我理解你的感受"</li>
+                            <li>想象给予他/她一个温暖的拥抱或安抚的触碰</li>
+                            <li>感受这种连接带来的疗愈和整合</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种疗愈带入你的生活</li>
+                        </ol>
+                        <p>这个练习可以帮助你修复童年创伤，增强自我接纳和理解。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">疗愈内在小孩冥想引导</div>
+                                <div>持续时间: 15分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                generation: {
+                    title: "代际关怀传递",
+                    icon: "👨‍👩‍👧‍👦",
+                    content: `
+                        <h4>打破代际创伤循环</h4>
+                        <p>这个练习帮助你打破代际创伤循环，传递健康关怀模式。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>想象你的家族树，从你的父母、祖父母到更远的祖先</li>
+                            <li>感受这个家族系统中的创伤和模式</li>
+                            <li>想象将关怀和理解传递给这个系统中的每一个人</li>
+                            <li>感受这种传递带来的疗愈和解放</li>
+                            <li>想象将健康的关怀模式传递给未来的后代</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种疗愈带入你的家族系统</li>
+                        </ol>
+                        <p>这个练习可以帮助你打破代际创伤循环，建立更健康的家族关系。</p>
+                    `
+                },
+                kindness: {
+                    title: "慈心圈",
+                    icon: "🌀",
+                    content: `
+                        <h4>扩展慈心冥想</h4>
+                        <p>这个练习帮助你扩展慈心冥想，将关怀传递给所有生命。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>首先对自己发送慈心："愿我平安，愿我健康，愿我快乐，愿我自在"</li>
+                            <li>然后对亲近的人发送慈心："愿你平安，愿你健康，愿你快乐，愿你自在"</li>
+                            <li>接着对中性的人发送慈心："愿你平安，愿你健康，愿你快乐，愿你自在"</li>
+                            <li>然后对困难的人发送慈心："愿你平安，愿你健康，愿你快乐，愿你自在"</li>
+                            <li>最后对所有生命发送慈心："愿所有生命平安，愿所有生命健康，愿所有生命快乐，愿所有生命自在"</li>
+                            <li>当你准备好时，慢慢睁开眼睛，将这种慈心带入你的生活</li>
+                        </ol>
+                        <p>这个练习可以帮助你扩展关怀的范围，增强连接和共情能力。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">慈心圈冥想引导</div>
+                                <div>持续时间: 20分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            // 自我关怀卡片点击事件
+            selfcareCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('btn')) {
+                        const contentKey = this.getAttribute('data-selfcare');
+                        const contentData = selfcareContents[contentKey];
+                        
+                        if (contentData) {
+                            // 更新内容区域
+                            selfcareTitle.textContent = contentData.title;
+                            selfcareIcon.textContent = contentData.icon;
+                            selfcareBody.innerHTML = contentData.content;
+                            
+                            // 显示内容区域，隐藏卡片区域
+                            document.querySelector('#selfcare .module-grid').style.display = 'none';
+                            selfcareContent.style.display = 'block';
+                            
+                            // 添加活动记录
+                            addActivity('自我关怀', `开始了${contentData.title}`);
+                        }
+                    }
+                });
+            });
+            
+            // 自我关怀内容返回按钮
+            selfcareBackBtn.addEventListener('click', function() {
+                selfcareContent.style.display = 'none';
+                document.querySelector('#selfcare .module-grid').style.display = 'grid';
+            });
+            
+            // 幸福生活馆功能
+            const happinessCards = document.querySelectorAll('#happiness .card');
+            const happinessContent = document.getElementById('happiness-content');
+            const happinessBackBtn = document.getElementById('happiness-back');
+            const happinessTitle = document.getElementById('happiness-title');
+            const happinessBody = document.getElementById('happiness-body');
+            const happinessIcon = document.getElementById('happiness-icon');
+            
+            // 幸福生活馆内容数据
+            const happinessContents = {
+                father: {
+                    title: "连结父亲",
+                    icon: "👨",
+                    content: `
+                        <h4>修复与父亲的连接</h4>
+                        <p>与父亲的连接对我们的身份认同、自信心和生活方向有深远影响。这个练习可以帮助你修复与父亲的关系，获得内在力量。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>想象你的父亲站在你面前，观察他的形象</li>
+                            <li>感受你对他产生的情绪，无论是爱、愤怒、悲伤还是其他</li>
+                            <li>承认这些情绪，不对它们做出评判</li>
+                            <li>想象向他表达你想说的话，无论是感谢、原谅还是其他</li>
+                            <li>想象从他那里接收到力量和祝福</li>
+                            <li>感受这种连接带来的内在力量</li>
+                            <li>慢慢睁开眼睛，将这种力量带入你的生活</li>
+                        </ol>
+                        <p>这个练习可以帮助你释放与父亲关系中的未完成情绪，获得更多内在力量和支持感。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">连结父亲冥想引导</div>
+                                <div>持续时间: 15分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                mother: {
+                    title: "连结母亲",
+                    icon: "👩",
+                    content: `
+                        <h4>加强与母亲的情感连接</h4>
+                        <p>与母亲的连接影响我们的安全感、情感表达和亲密关系。这个练习可以帮助你加强与母亲的情感连接，获得安全感。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>想象你的母亲站在你面前，观察她的形象</li>
+                            <li>感受你对她产生的情绪，无论是爱、感激、悲伤还是其他</li>
+                            <li>承认这些情绪，不对它们做出评判</li>
+                            <li>想象向她表达你想说的话，无论是感谢、爱还是其他</li>
+                            <li>想象从她那里接收到无条件的爱和支持</li>
+                            <li>感受这种连接带来的安全感和温暖</li>
+                            <li>慢慢睁开眼睛，将这种感觉带入你的生活</li>
+                        </ol>
+                        <p>这个练习可以帮助你感受到更多的安全感和被支持感，改善你与他人的亲密关系。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">连结母亲冥想引导</div>
+                                <div>持续时间: 15分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                wealth: {
+                    title: "财富冥想",
+                    icon: "💰",
+                    content: `
+                        <h4>调整与金钱的关系</h4>
+                        <p>我们与金钱的关系往往反映了我们与自己的关系。这个冥想可以帮助你调整与金钱的关系，吸引丰盛与富足。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>想象金钱是一种能量，观察你对这种能量的感受</li>
+                            <li>注意你身体中对金钱的任何紧张或抗拒</li>
+                            <li>想象释放这些紧张和限制性信念</li>
+                            <li>想象金钱能量自由地流入你的生活</li>
+                            <li>感受丰盛和富足的感觉</li>
+                            <li>想象用这些资源为自己和他人创造价值</li>
+                            <li>慢慢睁开眼睛，将这种丰盛感带入你的生活</li>
+                        </ol>
+                        <p>这个练习可以帮助你释放对金钱的限制性信念，建立更健康的财富观，吸引更多丰盛进入你的生活。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">财富冥想引导</div>
+                                <div>持续时间: 12分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                career: {
+                    title: "事业冥想",
+                    icon: "💼",
+                    content: `
+                        <h4>清晰职业方向与成就感</h4>
+                        <p>事业不仅关乎收入，还关乎自我实现和贡献。这个冥想可以帮助你清晰职业方向，提升工作满足感与成就感。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>想象你理想的工作状态和环境</li>
+                            <li>感受在这种状态下你的情绪和身体感受</li>
+                            <li>想象你正在做出有意义的贡献</li>
+                            <li>感受来自这种贡献的满足感和成就感</li>
+                            <li>想象实现职业目标的具体步骤</li>
+                            <li>感受每一步带来的成长和进步</li>
+                            <li>慢慢睁开眼睛，将这种清晰感和动力带入你的工作</li>
+                        </ol>
+                        <p>这个练习可以帮助你连接内在的职业热情，找到更有意义的工作方向，提升工作满足感。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">事业冥想引导</div>
+                                <div>持续时间: 10分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                family: {
+                    title: "家族的力量",
+                    icon: "👨‍👩‍👧‍👦",
+                    content: `
+                        <h4>连接家族能量与支持</h4>
+                        <p>我们来自一个家族系统，这个系统给予我们力量和支持。这个练习可以帮助你连接家族能量，感受血脉传承的支持与力量。</p>
+                        <ol class="exercise-steps">
+                            <li>找一个安静舒适的地方，闭上眼睛，深呼吸几次</li>
+                            <li>想象你的家族树，从你的父母、祖父母到更远的祖先</li>
+                            <li>感受这个家族系统的能量和支持</li>
+                            <li>想象接收来自祖先的力量和智慧</li>
+                            <li>感受你在这个家族系统中的位置和归属感</li>
+                            <li>想象将这种力量和智慧传递给未来的后代</li>
+                            <li>感受作为家族一环的意义和价值</li>
+                            <li>慢慢睁开眼睛，将这种连接感和支持感带入你的生活</li>
+                        </ol>
+                        <p>这个练习可以帮助你感受到更深的归属感和支持感，认识到你是一个更大系统的一部分。</p>
+                        <div class="audio-player">
+                            <div class="play-btn">▶</div>
+                            <div class="audio-info">
+                                <div class="audio-title">家族的力量冥想引导</div>
+                                <div>持续时间: 18分钟</div>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            // 幸福生活馆卡片点击事件
+            happinessCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('btn')) {
+                        const contentKey = this.getAttribute('data-happiness');
+                        const contentData = happinessContents[contentKey];
+                        
+                        if (contentData) {
+                            // 更新内容区域
+                            happinessTitle.textContent = contentData.title;
+                            happinessIcon.textContent = contentData.icon;
+                            happinessBody.innerHTML = contentData.content;
+                            
+                            // 显示内容区域，隐藏卡片区域
+                            document.querySelector('#happiness .module-grid').style.display = 'none';
+                            happinessContent.style.display = 'block';
+                            
+                            // 添加活动记录
+                            addActivity('幸福生活馆', `开始了${contentData.title}`);
+                        }
+                    }
+                });
+            });
+            
+            // 幸福生活馆内容返回按钮
+            happinessBackBtn.addEventListener('click', function() {
+                happinessContent.style.display = 'none';
+                document.querySelector('#happiness .module-grid').style.display = 'grid';
+            });
+            
+            // 28天训练营功能
+            const completeTrainingBtn = document.getElementById('completeTraining');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const trainingDaysContainer = document.querySelector('.training-days');
+            const videoListContainer = document.getElementById('videoListContainer');
+            const uploadVideoBtn = document.getElementById('uploadVideoBtn');
+            const videoUploadInput = document.getElementById('videoUploadInput');
+            
+            // 28天训练营视频数据
+            const trainingVideos = [
+                { day: 1, title: "第1天：正念呼吸基础", duration: "12分钟", desc: "学习基础的呼吸正念技巧" },
+                { day: 2, title: "第2天：身体觉察练习", duration: "15分钟", desc: "培养对身体感觉的觉察能力" },
+                { day: 3, title: "第3天：情绪觉察入门", duration: "18分钟", desc: "学习识别和接纳各种情绪" },
+                { day: 4, title: "第4天：正念行走冥想", duration: "20分钟", desc: "将正念融入日常行走中" },
+                { day: 5, title: "第5天：慈心冥想基础", duration: "22分钟", desc: "培养对自己和他人的善意" },
+                { day: 6, title: "第6天：压力觉察练习", duration: "16分钟", desc: "识别身体中的压力信号" },
+                { day: 7, title: "第7天：正念饮食练习", duration: "14分钟", desc: "将正念应用于饮食过程" },
+                { day: 8, title: "第8天：深度放松技巧", duration: "25分钟", desc: "学习深度身体放松方法" },
+                { day: 9, title: "第9天：情绪调节策略", duration: "19分钟", desc: "培养情绪调节的能力" },
+                { day: 10, title: "第10天：正念沟通基础", duration: "21分钟", desc: "学习正念倾听和表达" },
+                { day: 11, title: "第11天：自我关怀冥想", duration: "17分钟", desc: "培养对自己的关怀和理解" },
+                { day: 12, title: "第12天：焦虑管理技巧", duration: "23分钟", desc: "学习应对焦虑的正念方法" },
+                { day: 13, title: "第13天：正念工作法", duration: "18分钟", desc: "将正念应用于工作场景" },
+                { day: 14, title: "第14天：中期回顾与整合", duration: "20分钟", desc: "回顾前两周的学习成果" },
+                { day: 15, title: "第15天：深度呼吸练习", duration: "16分钟", desc: "学习更深入的呼吸技巧" },
+                { day: 16, title: "第16天：身体扫描进阶", duration: "24分钟", desc: "深入的身体觉察练习" },
+                { day: 17, title: "第17天：情绪释放技巧", duration: "22分钟", desc: "学习健康释放情绪的方法" },
+                { day: 18, title: "第18天：正念睡眠练习", duration: "15分钟", desc: "改善睡眠质量的正念方法" },
+                { day: 19, title: "第19天：慈心冥想进阶", duration: "26分钟", desc: "扩展慈心冥想的范围" },
+                { day: 20, title: "第20天：压力转化练习", duration: "19分钟", desc: "学习将压力转化为动力" },
+                { day: 21, title: "第21天：正念决策技巧", duration: "17分钟", desc: "在决策中应用正念原则" },
+                { day: 22, title: "第22天：情绪智慧培养", duration: "23分钟", desc: "提升情绪觉察和调节能力" },
+                { day: 23, title: "第23天：正念关系建设", duration: "21分钟", desc: "改善人际关系的正念方法" },
+                { day: 24, title: "第24天：内在力量培养", duration: "18分钟", desc: "发现和培养内在力量" },
+                { day: 25, title: "第25天：正念生活整合", duration: "20分钟", desc: "将正念融入日常生活" },
+                { day: 26, title: "第26天：深度冥想练习", duration: "28分钟", desc: "较长时间的深度冥想" },
+                { day: 27, title: "第27天：正念未来规划", duration: "16分钟", desc: "用正念态度规划未来" },
+                { day: 28, title: "第28天：毕业典礼与总结", duration: "22分钟", desc: "总结28天训练的收获" }
+            ];
+            
+            // 生成训练日历
+            function generateTrainingCalendar() {
+                trainingDaysContainer.innerHTML = '';
+                
+                for (let i = 1; i <= 28; i++) {
+                    const dayCard = document.createElement('div');
+                    dayCard.className = 'day-card';
+                    dayCard.setAttribute('data-day', i);
+                    
+                    if (i === 10) {
+                        dayCard.classList.add('active');
+                    } else if (i < 10) {
+                        dayCard.classList.add('completed');
+                    }
+                    
+                    dayCard.innerHTML = `
+                        <div class="day-number">${i}</div>
+                        <div class="day-title">第${i}天</div>
+                    `;
+                    
+                    // 添加点击事件
+                    dayCard.addEventListener('click', function() {
+                        const day = parseInt(this.getAttribute('data-day'));
+                        selectDay(day);
+                    });
+                    
+                    trainingDaysContainer.appendChild(dayCard);
+                }
+            }
+            
+            // 生成视频列表
+            function generateVideoList() {
+                videoListContainer.innerHTML = '';
+                
+                trainingVideos.forEach(video => {
+                    const videoItem = document.createElement('div');
+                    videoItem.className = 'video-item';
+                    if (video.day === 10) videoItem.classList.add('active');
+                    videoItem.setAttribute('data-day', video.day);
+                    
+                    videoItem.innerHTML = `
+                        <div class="video-thumbnail">▶</div>
+                        <div class="video-info">
+                            <div class="video-title">${video.title}</div>
+                            <div class="video-duration">${video.duration} - ${video.desc}</div>
+                        </div>
+                    `;
+                    
+                    // 添加点击事件
+                    videoItem.addEventListener('click', function() {
+                        const day = parseInt(this.getAttribute('data-day'));
+                        selectVideo(day);
+                    });
+                    
+                    videoListContainer.appendChild(videoItem);
+                });
+            }
+            
+            // 选择某一天
+            function selectDay(day) {
+                // 更新日历状态
+                document.querySelectorAll('.day-card').forEach(card => {
+                    card.classList.remove('active');
+                    if (parseInt(card.getAttribute('data-day')) === day) {
+                        card.classList.add('active');
+                    }
+                });
+                
+                // 选择对应的视频
+                selectVideo(day);
+            }
+            
+            // 选择视频
+            function selectVideo(day) {
+                const video = trainingVideos.find(v => v.day === day);
+                if (!video) return;
+                
+                // 更新视频列表状态
+                document.querySelectorAll('.video-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (parseInt(item.getAttribute('data-day')) === day) {
+                        item.classList.add('active');
+                    }
+                });
+                
+                // 更新视频播放器
+                videoPlayer.innerHTML = `
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                        <div style="font-size: 24px; margin-bottom: 10px;">▶</div>
+                        <div style="font-size: 18px; margin-bottom: 5px;">${video.title}</div>
+                        <div style="font-size: 14px; margin-bottom: 10px;">${video.duration}</div>
+                        <div style="font-size: 12px; text-align: center; max-width: 80%;">${video.desc}</div>
+                        <div style="font-size: 12px; margin-top: 10px;">(这是一个示例视频播放器)</div>
+                        <button class="upload-video-btn" id="uploadVideoBtn" style="margin-top: 15px;">
+                            <i class="fas fa-upload"></i> 上传本地视频
+                        </button>
+                        <input type="file" id="videoUploadInput" accept="video/*" style="display: none;">
+                    </div>
+                `;
+                
+                // 重新绑定上传按钮事件
+                document.getElementById('uploadVideoBtn').addEventListener('click', function() {
+                    document.getElementById('videoUploadInput').click();
+                });
+                
+                document.getElementById('videoUploadInput').addEventListener('change', handleVideoUpload);
+                
+                // 添加活动记录
+                addActivity('28天训练营', `开始观看: ${video.title}`);
+            }
+            
+            // 处理视频上传
+            function handleVideoUpload(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                // 检查文件类型
+                if (!file.type.startsWith('video/')) {
+                    alert('请上传视频文件！');
+                    return;
+                }
+                
+                // 创建视频URL
+                const videoURL = URL.createObjectURL(file);
+                
+                // 创建video元素
+                const videoElement = document.createElement('video');
+                videoElement.src = videoURL;
+                videoElement.controls = true;
+                videoElement.style.width = '100%';
+                videoElement.style.height = '100%';
+                videoElement.style.objectFit = 'contain';
+                
+                // 替换视频播放器内容
+                videoPlayer.innerHTML = '';
+                videoPlayer.appendChild(videoElement);
+                
+                // 添加活动记录
+                addActivity('28天训练营', '上传并播放了本地视频');
+            }
+            
+            // 初始化训练日历和视频列表
+            generateTrainingCalendar();
+            generateVideoList();
+            
+            // 绑定上传按钮事件
+            uploadVideoBtn.addEventListener('click', function() {
+                videoUploadInput.click();
+            });
+            
+            videoUploadInput.addEventListener('change', handleVideoUpload);
+            
+            // 完成训练按钮
+            completeTrainingBtn.addEventListener('click', function() {
+                const activeDay = document.querySelector('.day-card.active').getAttribute('data-day');
+                const video = trainingVideos.find(v => v.day === parseInt(activeDay));
+                
+                alert(`恭喜您完成了第${activeDay}天的训练！\n\n训练内容: ${video.title}\n\n继续保持，您正在建立健康的心理习惯。`);
+                
+                // 添加活动记录
+                addActivity('28天训练营', `完成了第${activeDay}天训练`);
+                
+                // 如果还有下一天，更新进度
+                if (parseInt(activeDay) < 28) {
+                    const nextDay = parseInt(activeDay) + 1;
+                    
+                    // 更新进度条
+                    const progressPercentage = (nextDay / 28) * 100;
+                    document.querySelector('.training-progress .progress').style.width = `${progressPercentage}%`;
+                    document.querySelector('.training-progress p').textContent = `第${nextDay}天 / 共28天`;
+                    
+                    // 更新训练日历
+                    document.querySelector('.day-card.active').classList.remove('active');
+                    document.querySelector('.day-card.active').classList.add('completed');
+                    document.querySelector(`.day-card[data-day="${nextDay}"]`).classList.add('active');
+                    
+                    // 选择下一天的视频
+                    selectVideo(nextDay);
+                } else {
+                    alert('恭喜您完成了全部28天训练！您已经建立了坚实的心理健康基础。');
+                }
+            });
+            
+            // 心理评估提交
+            const submitAssessmentBtn = document.getElementById('submitAssessment');
+            
+            submitAssessmentBtn.addEventListener('click', function() {
+                alert('评估已提交！感谢您的参与。我们将根据您的回答提供个性化建议。');
+                
+                // 添加活动记录
+                addActivity('心理评估', '完成了压力感知量表');
+                
+                // 返回主界面
+                modules.forEach(m => m.classList.remove('active'));
+                document.getElementById('dashboard').classList.add('active');
+            });
+            
+            // 聊天功能
+            const chatInput = document.getElementById('chatInput');
+            const sendMessageBtn = document.getElementById('sendMessage');
+            const chatMessages = document.querySelector('.chat-messages');
+            
+            sendMessageBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    // 添加用户消息
+                    const userMessage = document.createElement('div');
+                    userMessage.classList.add('message', 'message-user');
+                    userMessage.textContent = message;
+                    chatMessages.appendChild(userMessage);
+                    
+                    // 清空输入框
+                    chatInput.value = '';
+                    
+                    // 滚动到底部
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // 模拟AI回复
+                    setTimeout(() => {
+                        const botMessage = document.createElement('div');
+                        botMessage.classList.add('message', 'message-bot');
+                        
+                        // 简单的关键词回复
+                        if (message.includes('压力') || message.includes('紧张')) {
+                            botMessage.textContent = "听起来您正在经历一些压力。我理解这可能会让人感到不知所措。尝试深呼吸几次，或者考虑使用我们的减压营模块中的放松技巧。您想了解哪种减压方法？";
+                        } else if (message.includes('睡眠') || message.includes('失眠')) {
+                            botMessage.textContent = "睡眠问题确实会影响生活质量。我们的睡眠管家模块提供了一些改善睡眠的建议和工具。您是否尝试过建立规律的睡眠时间表？";
+                        } else if (message.includes('学习') || message.includes('专注')) {
+                            botMessage.textContent = "保持专注确实是一个挑战，特别是在当今这个充满干扰的世界。学习力训练模块提供了一些提高注意力和学习效率的技巧。您对哪种方法感兴趣？";
+                        } else if (message.includes('自我关怀') || message.includes('关爱自己')) {
+                            botMessage.textContent = "自我关怀是非常重要的心理健康实践。我们的自我关怀模块提供了多种练习，帮助您培养对自己的善意和理解。您想尝试哪种自我关怀练习？";
+                        } else if (message.includes('训练营') || message.includes('28天')) {
+                            botMessage.textContent = "28天训练营是一个系统性的心理健康训练计划，每天都有不同的练习内容。您已经完成了多少天的训练？需要我为您推荐今天的练习吗？";
+                        } else {
+                            botMessage.textContent = "感谢分享您的感受。我理解这可能会让您感到困扰。让我们一起来探索一些可以帮助您的方法好吗？";
+                        }
+                        
+                        chatMessages.appendChild(botMessage);
+                        
+                        // 滚动到底部
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                        
+                        // 添加活动记录
+                        addActivity('AI陪伴', '进行了对话交流');
+                    }, 1000);
+                }
+            }
+            
+            // 情绪识别功能
+            const startCameraBtn = document.getElementById('startCamera');
+            const startVoiceBtn = document.getElementById('startVoice');
+            
+            startCameraBtn.addEventListener('click', function() {
+                alert('摄像头已开启！正在分析您的表情...\n\n检测结果：您看起来有点疲惫，建议适当休息。');
+                
+                // 添加活动记录
+                addActivity('情绪识别', '使用了表情分析功能');
+            });
+            
+            startVoiceBtn.addEventListener('click', function() {
+                alert('语音分析已开始！请说出您现在的感受...\n\n分析结果：从您的语音中检测到轻微的压力迹象，建议尝试减压练习。');
+                
+                // 添加活动记录
+                addActivity('情绪识别', '使用了语音分析功能');
+            });
+            
+            // 播放按钮功能
+            const playButtons = document.querySelectorAll('.play-btn');
+            playButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.textContent === '▶') {
+                        this.textContent = '❚❚';
+                        // 在实际应用中，这里会开始播放音频
+                    } else {
+                        this.textContent = '▶';
+                        // 在实际应用中，这里会暂停播放音频
+                    }
+                });
+            });
+            
+            // 活动记录功能
+            const activityList = document.getElementById('activityList');
+            const clearActivitiesBtn = document.getElementById('clearActivities');
+            
+            // 添加活动记录
+            function addActivity(module, action) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                
+                // 根据模块选择图标
+                let icon = '📝';
+                if (module === '睡眠管家') icon = '😴';
+                else if (module === '学习力训练') icon = '📚';
+                else if (module === '减压营') icon = '🧘';
+                else if (module === '自我关怀') icon = '💖';
+                else if (module === '幸福生活馆') icon = '🏡';
+                else if (module === '28天训练营') icon = '🏆';
+                else if (module === '心理评估') icon = '📊';
+                else if (module === 'AI陪伴') icon = '🤖';
+                else if (module === '情绪识别') icon = '😊';
+                else if (module === '用户画像') icon = '👤';
+                
+                activityItem.innerHTML = `
+                    <div class="activity-icon">${icon}</div>
+                    <div class="activity-info">
+                        <div class="activity-title">${module} - ${action}</div>
+                        <div class="activity-time">${timeString}</div>
+                    </div>
+                    <div class="completion-badge">完成</div>
+                `;
+                
+                // 将新活动添加到列表顶部
+                activityList.insertBefore(activityItem, activityList.firstChild);
+                
+                // 限制活动数量，最多显示10个
+                if (activityList.children.length > 10) {
+                    activityList.removeChild(activityList.lastChild);
+                }
+                
+                // 保存到本地存储
+                saveActivities();
+            }
+            
+            // 保存活动记录到本地存储
+            function saveActivities() {
+                const activities = [];
+                document.querySelectorAll('.activity-item').forEach(item => {
+                    const title = item.querySelector('.activity-title').textContent;
+                    const time = item.querySelector('.activity-time').textContent;
+                    activities.push({ title, time });
+                });
+                localStorage.setItem('mindcare-activities', JSON.stringify(activities));
+            }
+            
+            // 从本地存储加载活动记录
+            function loadActivities() {
+                const savedActivities = localStorage.getItem('mindcare-activities');
+                if (savedActivities) {
+                    const activities = JSON.parse(savedActivities);
+                    activities.forEach(activity => {
+                        const activityItem = document.createElement('div');
+                        activityItem.className = 'activity-item';
+                        
+                        // 根据标题提取模块和动作
+                        const parts = activity.title.split(' - ');
+                        const module = parts[0];
+                        const action = parts[1];
+                        
+                        // 根据模块选择图标
+                        let icon = '📝';
+                        if (module === '睡眠管家') icon = '😴';
+                        else if (module === '学习力训练') icon = '📚';
+                        else if (module === '减压营') icon = '🧘';
+                        else if (module === '自我关怀') icon = '💖';
+                        else if (module === '幸福生活馆') icon = '🏡';
+                        else if (module === '28天训练营') icon = '🏆';
+                        else if (module === '心理评估') icon = '📊';
+                        else if (module === 'AI陪伴') icon = '🤖';
+                        else if (module === '情绪识别') icon = '😊';
+                        else if (module === '用户画像') icon = '👤';
+                        
+                        activityItem.innerHTML = `
+                            <div class="activity-icon">${icon}</div>
+                            <div class="activity-info">
+                                <div class="activity-title">${activity.title}</div>
+                                <div class="activity-time">${activity.time}</div>
+                            </div>
+                            <div class="completion-badge">完成</div>
+                        `;
+                        
+                        activityList.appendChild(activityItem);
+                    });
+                } else {
+                    // 如果没有保存的活动，添加默认活动
+                    addActivity('睡眠管家', '记录了睡眠时间');
+                    addActivity('学习力训练', '开始了学习科普文');
+                    addActivity('减压营', '开始了着陆练习');
+                }
+            }
+            
+            // 清除活动记录
+            clearActivitiesBtn.addEventListener('click', function() {
+                if (confirm('确定要清除所有活动记录吗？')) {
+                    activityList.innerHTML = '';
+                    localStorage.removeItem('mindcare-activities');
+                    
+                    // 添加一条清除记录的活动
+                    addActivity('系统', '清除了活动记录');
+                }
+            });
+            
+            // 初始化活动记录
+            loadActivities();
+        });
+    </script>
+</body>
+</html>
